@@ -1,37 +1,31 @@
-# qhack-cloover-sales-copilot
-# QHack × Cloover: AI Sales Co-Pilot for Energy Installers
+# EnergyFlow Mobile CRM
 
-An LLM-powered sales co-pilot for installers of solar panels, heat pumps, battery storage and wallboxes. Five of us took it from business problem to working prototype and pitch in 24 hours at QHack.
+A phone-friendly web app for energy-product teams. It starts with a spoken welcome message, supports sign-in or account creation, stores editable inventory data per user, and maintains a simple customer database.
 
+## Features
 
-An LLM-powered sales co-pilot for installers of solar panels, heat pumps, battery storage and wallboxes. Five of us took it from business problem to working prototype and pitch in 24 hours at QHack.
+- Welcome message with browser voice playback
+- Sign in for previously saved users on the same device
+- Account creation with:
+  - Name
+  - Organisation
+  - Multiple product selection
+  - Inventory availability and timeline per selected product
+- Editable inventory saved as user data in `localStorage`
+- Customer database with:
+  - Randomly generated customer token ID
+  - Customer address
+  - Product interested in
 
-🔗 
-Live demo: [qhack-cloover6-final.onrender.com ](https://qhack-cloover6-final.onrender.com/)
-Product site: [wattcoach.biz](https://www.wattcoach.biz/)
+## Run
 
-The problem
-Sales teams at energy installers juggle scattered information: who the customer is, what they can afford or finance, how much energy they use, and which products are actually in stock. Pulling all of that together before every customer conversation is slow. Advice ends up generic, and good leads go cold.
+Open [index.html](/Users/udbhav/Documents/New%20project/index.html) in a mobile or desktop browser.
 
-Our solution
-A sales co-pilot that brings customer, financial and energy data together in one view for making decisions. An LLM layer helps the salesperson understand each customer and decide what to offer next, whether that's solar, a heat pump, battery storage or a wallbox.
+## Storage
 
-What's in this repository
-This repo holds the mobile CRM and onboarding module of the co-pilot (EnergyFlow Mobile CRM), a phone-first web app for installer teams:
+This prototype uses browser `localStorage`, so data is saved locally on the device and browser where the app is opened.
 
-🔊 Voice welcome: greets the user with a spoken message (Web Speech API)
+## Notes
 
-👤 Sign in / create account: name and organisation, plus the products the team sells (Solar, Heat pump, Battery storage, Wallbox)
-
-📦 Inventory management: availability and delivery timeline for each product, editable at any time
-
-🗂️ Customer database: each customer gets a generated token ID, plus their address and the product they're interested in
-
-📱 Mobile-first UI: built for installers on the go
-
-ℹ️ This prototype stores data in the browser's localStorage, so there's no backend and no cloud sync. The full co-pilot with the LLM features is shown in the live demo.
-
-
-├── index.html   # App layout: welcome, auth, dashboard, inventory, customers
-├── styles.css   # Mobile-first styling
-└── script.js    # App logic: state, localStorage, voice, rendering
+- Voice playback uses the Web Speech API and may require user interaction on some mobile browsers before speech starts.
+- There is no backend or cloud sync in this version.

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>EnergyFlow Mobile CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <div class="hero-topline">
+          <p class="eyebrow">Phone-first installer workflow</p>
+          <button id="replay-voice-btn" class="ghost-btn compact-btn" type="button">
+            Replay welcome voice
+          </button>
+        </div>
+        <h1>EnergyFlow Mobile CRM</h1>
+        <p class="hero-copy" id="welcome-copy">
+          Welcome. This app helps your team onboard, manage product inventory,
+          and maintain a customer database from one mobile-ready dashboard.
+        </p>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="status-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p id="status-text">Welcome. Choose how you want to continue.</p>
+        </div>
+      </section>
+
+      <section id="auth-screen" class="panel stack">
+        <div class="section-heading">
+          <p class="kicker">Step 1</p>
+          <h2>Choose access</h2>
+        </div>
+
+        <div class="choice-grid">
+          <button id="show-sign-in-btn" class="choice-card" type="button">
+            <span class="choice-title">Sign in</span>
+            <span class="choice-copy">For registered users already saved on this device.</span>
+          </button>
+
+          <button id="show-create-btn" class="choice-card" type="button">
+            <span class="choice-title">Create account</span>
+            <span class="choice-copy">Set up a user profile, product focus, and inventory.</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="sign-in-panel" class="panel hidden">
+        <div class="section-heading">
+          <p class="kicker">Registered user</p>
+          <h2>Sign in</h2>
+        </div>
+
+        <form id="sign-in-form" class="form-grid">
+          <label>
+            <span>Name</span>
+            <input id="sign-in-name" name="name" type="text" placeholder="Alex Morgan" required />
+          </label>
+
+          <label>
+            <span>Organisation</span>
+            <input
+              id="sign-in-organisation"
+              name="organisation"
+              type="text"
+              placeholder="SunGrid Solutions"
+              required
+            />
+          </label>
+
+          <div class="actions">
+            <button class="primary-btn" type="submit">Continue to dashboard</button>
+            <button id="cancel-sign-in-btn" class="ghost-btn" type="button">Back</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="create-panel" class="panel hidden">
+        <div class="section-heading">
+          <p class="kicker">New user</p>
+          <h2>Create account</h2>
+        </div>
+
+        <form id="create-account-form" class="form-grid">
+          <label>
+            <span>Name</span>
+            <input id="name" name="name" type="text" placeholder="Alex Morgan" required />
+          </label>
+
+          <label>
+            <span>Organisation</span>
+            <input
+              id="organisation"
+              name="organisation"
+              type="text"
+              placeholder="SunGrid Solutions"
+              required
+            />
+          </label>
+
+          <fieldset class="checkbox-group">
+            <legend>Which products do you deal with?</legend>
+            <div class="option-grid">
+              <label class="option-pill">
+                <input type="checkbox" name="products" value="Solar" />
+                <span>Solar</span>
+              </label>
+              <label class="option-pill">
+                <input type="checkbox" name="products" value="Heat pump" />
+                <span>Heat pump</span>
+              </label>
+              <label class="option-pill">
+                <input type="checkbox" name="products" value="Battery storage" />
+                <span>Battery storage</span>
+              </label>
+              <label class="option-pill">
+                <input type="checkbox" name="products" value="Wall box" />
+                <span>Wall box</span>
+              </label>
+              <label class="option-pill">
+                <input type="checkbox" name="products" value="All products" />
+                <span>All products</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="inventory-builder" class="subsection hidden">
+            <div class="subsection-head">
+              <h3>Inventory availability and timeline</h3>
+              <p>Provide the current availability for each selected product. You can edit this later anytime.</p>
+            </div>
+            <div id="inventory-fields" class="inventory-grid"></div>
+          </div>
+
+          <div class="actions">
+            <button class="primary-btn" type="submit">Create account</button>
+            <button id="cancel-create-btn" class="ghost-btn" type="button">Back</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="dashboard-panel" class="hidden stack">
+        <section class="panel">
+          <div class="section-heading">
+            <p class="kicker">Profile</p>
+            <h2 id="dashboard-title">Welcome back</h2>
+          </div>
+          <div id="profile-summary" class="summary-grid"></div>
+          <div class="actions actions-single">
+            <button id="sign-out-btn" class="ghost-btn" type="button">Sign out</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <p class="kicker">Editable user data</p>
+            <h2>Inventory</h2>
+          </div>
+          <form id="inventory-form" class="form-grid">
+            <div id="inventory-editor" class="inventory-grid"></div>
+            <div class="actions actions-single">
+              <button class="primary-btn" type="submit">Save inventory</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <p class="kicker">Customer base</p>
+            <h2>Customer database</h2>
+          </div>
+
+          <form id="customer-form" class="form-grid">
+            <label>
+              <span>Customer address</span>
+              <textarea
+                id="customer-address"
+                name="address"
+                rows="3"
+                placeholder="14 Lindenstrasse, Berlin, Germany"
+                required
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Product interested in</span>
+              <select id="customer-product" name="product" required></select>
+            </label>
+
+            <div class="actions actions-single">
+              <button class="primary-btn" type="submit">Add customer</button>
+            </div>
+          </form>
+
+          <div id="customer-empty-state" class="empty-state">
+            No customers saved yet. Add the first customer above.
+          </div>
+          <div id="customer-list" class="card-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
