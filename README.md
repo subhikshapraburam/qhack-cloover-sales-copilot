@@ -20,15 +20,18 @@ What's in this repository
 This repo holds the mobile CRM and onboarding module of the co-pilot (EnergyFlow Mobile CRM), a phone-first web app for installer teams:
 
 🔊 Voice welcome: greets the user with a spoken message (Web Speech API)
+
 👤 Sign in / create account: name and organisation, plus the products the team sells (Solar, Heat pump, Battery storage, Wallbox)
+
 📦 Inventory management: availability and delivery timeline for each product, editable at any time
+
 🗂️ Customer database: each customer gets a generated token ID, plus their address and the product they're interested in
+
 📱 Mobile-first UI: built for installers on the go
 
 ℹ️ This prototype stores data in the browser's localStorage, so there's no backend and no cloud sync. The full co-pilot with the LLM features is shown in the live demo.
 
 
-Project structure
 ├── index.html   # App layout: welcome, auth, dashboard, inventory, customers
 ├── styles.css   # Mobile-first styling
 └── script.js    # App logic: state, localStorage, voice, rendering
