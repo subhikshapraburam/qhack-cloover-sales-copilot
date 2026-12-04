@@ -7,8 +7,8 @@ An LLM-powered sales co-pilot for installers of solar panels, heat pumps, batter
 An LLM-powered sales co-pilot for installers of solar panels, heat pumps, battery storage and wallboxes. Five of us took it from business problem to working prototype and pitch in 24 hours at QHack.
 
 🔗 
-Live demo: qhack-cloover6-final.onrender.com 
-Product site: wattcoach.biz
+Live demo: [qhack-cloover6-final.onrender.com ](https://qhack-cloover6-final.onrender.com/)
+Product site: [wattcoach.biz](https://www.wattcoach.biz/)
 
 The problem
 Sales teams at energy installers juggle scattered information: who the customer is, what they can afford or finance, how much energy they use, and which products are actually in stock. Pulling all of that together before every customer conversation is slow. Advice ends up generic, and good leads go cold.
@@ -27,18 +27,6 @@ This repo holds the mobile CRM and onboarding module of the co-pilot (EnergyFlow
 
 ℹ️ This prototype stores data in the browser's localStorage, so there's no backend and no cloud sync. The full co-pilot with the LLM features is shown in the live demo.
 
-Tech stack
-
-HTML · CSS · JavaScript · Web Speech API · localStorage
-
-Run it locally
-bash
-git clone https://github.com/SubhikshaArcotPraburam/qhack-cloover-sales-copilot.git
-cd qhack-cloover-sales-copilot
-python3 -m http.server 8000
-# then open http://localhost:8000
-
-Or simply open index.html in any browser. Voice playback may need a tap first on some mobile browsers.
 
 Project structure
 ├── index.html   # App layout: welcome, auth, dashboard, inventory, customers
